@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Expense Tracker</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #336884;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    width: 500px;
+    height: 300px;
+    margin: 50px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+h2 {
+    text-align: center;
+}
+input, select {
+    width: 80%;
+    padding: 8px;
+    margin: 8px 0;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+.expense-list {
+    margin-top: 20px;
+}
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    background: #f1f1f1;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+}
+.expense-item span {
+    font-size: 14px;
+}
+.delete-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+.total {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Daily Expense Tracker</h2>
+
+    <input type="text" id="expenseName" placeholder="Expense name">
+    <input type="number" id="expenseAmount" placeholder="Amount">
+    
+    <select id="expenseCategory">
+        <option value="">Select Category</option>
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+    </select>
+    <button onclick="addExpense()">Add Expense</button>
+    <div class="expense-list" id="expenseList"></div>
+    <div class="total">
+        Total Expense: ₹<span id="totalAmount">0</span>
+    </div>
+</div>
+<script>
+let total = 0;
+function addExpense() {
+    let name = document.getElementById("expenseName").value;
+    let amount = document.getElementById("expenseAmount").value;
+    let category = document.getElementById("expenseCategory").value;
+
+    if (name === "" || amount === "" || category === "") {
+        alert("Please fill all fields");
+        return;
+    }
+    amount = parseFloat(amount);
+    total += amount;
+    let expenseList = document.getElementById("expenseList");
+    let expenseDiv = document.createElement("div");
+    expenseDiv.className = "expense-item";
+    expenseDiv.innerHTML = `
+        <span>${name} (${category}) - ₹${amount}</span>
+        <button class="delete-btn" onclick="deleteExpense(this, ${amount})">X</button>
+    `;
+    expenseList.appendChild(expenseDiv);
+    updateTotal();
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+    document.getElementById("expenseCategory").value = "";
+}
+function deleteExpense(button, amount) {
+    button.parentElement.remove();
+    total -= amount;
+    updateTotal();
+}
+function updateTotal() {
+    document.getElementById("totalAmount").innerText = total.toFixed(2);
+}
+</script>
+</body>
+</html>
